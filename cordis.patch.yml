@@ -1,0 +1,46 @@
+# One provider row: the `abliterator` route on DSH's built-in pi-ai adapter.
+#
+# A provider row adds a route without replacing the `providers` dictionary the
+# Models page writes, so providers you configured yourself keep working.
+#
+# The key is never stored here. `apiKeyEnv` is a credential reference: DSH
+# resolves it per request from the key saved on Settings -> Models, from the
+# ABLITERATOR_API_KEY environment variable, or from $DSH_HOME/.env.
+#
+# maxTokens is 65536 rather than each model's full output limit: Abliterator
+# reserves balance for a request's whole output cap, and a smaller cap keeps
+# more of your balance free while a request runs. Raise it in your profile's
+# cordis.patch.yml if you need longer replies.
+- insert:
+    - id: llm-pi-ai-abliterator
+      name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+      config:
+        provider: abliterator
+        displayName: Abliterator
+        apiKeyEnv: ABLITERATOR_API_KEY
+        api: openai-completions
+        baseURL: https://abliterator.ai/v1
+        reasoning: high
+        models:
+          - id: kimi-k3.1-pro-abliterated
+            name: Kimi K3.1 Pro Abliterated
+            contextWindow: 1048576
+            maxTokens: 65536
+            input: [text, image]
+            reasoningEfforts:
+              off: none
+              low: low
+              medium: medium
+              high: high
+              max: max
+          - id: deepseek-v4.1-flash-abliterated
+            name: DeepSeek V4.1 Flash Abliterated
+            contextWindow: 1048576
+            maxTokens: 65536
+            input: [text, image]
+            reasoningEfforts:
+              off: none
+              low: low
+              medium: medium
+              high: high
+              max: max

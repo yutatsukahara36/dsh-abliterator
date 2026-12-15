@@ -1,0 +1,38 @@
+{
+  "name": "dsh-abliterator",
+  "version": "0.1.0",
+  "description": "Abliterator.ai provider for DeepSeek Harness: adds the abliterated Kimi K3.1 Pro and DeepSeek V4.1 Flash models to the model picker. Bring your own Abliterator API key.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "abliterator",
+    "abliterated",
+    "llm-provider",
+    "kimi",
+    "deepseek"
+  ],
+  "license": "MIT",
+  "author": "Abliterator.ai",
+  "homepage": "https://github.com/yutatsukahara36/dsh-abliterator#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yutatsukahara36/dsh-abliterator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yutatsukahara36/dsh-abliterator/issues"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
